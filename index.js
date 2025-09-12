@@ -26,6 +26,13 @@ async function run() {
     await client.connect();
     const coffeeCollection = client.db("coffeeDB").collection("coffee");
 
+    // get coffee item
+    app.get("/coffee", async (req, res) => {
+      const cursor = coffeeCollection.find();
+      const result = await cursor.toArray();
+      res.send(result);
+    });
+
     // create coffee item
     app.post("/coffee", async (req, res) => {
       const newCoffee = req.body;
